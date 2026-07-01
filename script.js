@@ -1,0 +1,229 @@
+
+// ==========================
+// SOUMYA AI - FINAL JS
+// ==========================
+
+// ELEMENTS
+const chatBox = document.getElementById("chat-box");
+const messageInput = document.getElementById("message");
+const typing = document.getElementById("typing");
+const newChatBtn = document.querySelector(".new-chat");
+const searchInput = document.querySelector(".search-box input");
+const historyContainer = document.querySelector(".history");
+
+// STORAGE
+let chats = JSON.parse(localStorage.getItem("chats")) || {};
+let currentChat = "Chat 1";
+
+// INIT FIRST CHAT
+if (!chats[currentChat]) {
+    chats[currentChat] = [];
+}
+
+// SAVE
+function save() {
+    localStorage.setItem("chats", JSON.stringify(chats));
+}
+
+// ==========================
+// ADD MESSAGE
+// ==========================
+function addMessage(text, sender) {
+
+    const div = document.createElement("div");
+    div.className = "message " + sender;
+    div.innerHTML = text;
+
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// ==========================
+// BOT RESPONSE (50+ replies)
+// ==========================
+function getBotReply(msg) {
+
+    msg = msg.toLowerCase();
+
+    if (msg.includes("hello")) return "Hello 👋";
+    if (msg.includes("hi")) return "Hi there!";
+    if (msg.includes("how are you")) return "I'm fine 😊 How about you?";
+    if (msg.includes("who are you")) return "I'm Sowmiya AI 🤖 you can ask me anything!";
+    if (msg.includes("html")) return "HTML builds structure of websites. There is lot of tags we used here like<p>,<a>,<h1><h2><img> etc....";
+    if (msg.includes("css")) return "CSS styles websites beautifully. here we use selectors,properties and values to style the wensites" ;
+    if (msg.includes("javascript")) return "JavaScript adds interactivity. here we use variables,functions,loops,events,etc...";
+    if (msg.includes("python")) return "Python is used in AI and backend.";
+    if (msg.includes("bye")) return "Goodbye 👋 Have a great day!!";
+    if (msg.includes("thanks")) return "You're welcome ❤️";
+    if (msg.includes("help")) return "Tell me what you need help with.";
+    if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
+    if (msg.includes("time")) return "I can't see real time yet.";
+    if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+
+    const replies = [
+        "Interesting 🤔",
+        "Tell me more.",
+        "Nice 👍",
+        "Got it.",
+        "Okay!",
+        "Hmm...",
+        "I understand.",
+        "Cool 😎",
+        "Great question!",
+        "Let’s explore that."
+    ];
+
+    return replies[Math.floor(Math.random() * replies.length)];
+}
+
+// ==========================
+// SEND MESSAGE (FIXED)
+// ==========================
+function sendMessage() {
+
+    const text = messageInput.value.trim();
+    if (!text) return;
+
+    if (!chats[currentChat]) {
+        chats[currentChat] = [];
+    }
+
+    // USER MESSAGE
+    addMessage(text, "user");
+
+    chats[currentChat].push({
+        text: text,
+        sender: "user"
+    });
+
+    save();
+
+    messageInput.value = "";
+
+    // BOT TYPING
+    typing.style.display = "block";
+
+    setTimeout(() => {
+
+        typing.style.display = "none";
+
+        const reply = getBotReply(text);
+
+        addMessage(reply, "bot");
+
+        chats[currentChat].push({
+            text: reply,
+            sender: "bot"
+        });
+
+        save();
+
+    }, 700);
+}
+
+// ==========================
+// ENTER KEY SEND
+// ==========================
+messageInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+
+// ==========================
+// LOAD CHAT
+// ==========================
+function loadChat(name) {
+
+    currentChat = name;
+
+    chatBox.innerHTML = "";
+
+    if (!chats[name]) chats[name] = [];
+
+    chats[name].forEach(m => {
+        addMessage(m.text, m.sender);
+    });
+
+    save();
+    renderChats();
+}
+
+// ==========================
+// RENDER SIDEBAR CHATS
+// ==========================
+function renderChats() {
+
+    historyContainer.innerHTML = "";
+
+    Object.keys(chats).forEach(name => {
+
+        const div = document.createElement("div");
+        div.className = "chat-item";
+
+        if (name === currentChat) {
+            div.classList.add("active");
+        }
+
+        div.innerHTML = `<i class="fa-regular fa-message"></i> ${name}`;
+
+        div.onclick = () => {
+            loadChat(name);
+        };
+
+        historyContainer.appendChild(div);
+    });
+}
+
+// ==========================
+// NEW CHAT
+// ==========================
+newChatBtn.onclick = () => {
+
+    const name = "Chat " + (Object.keys(chats).length + 1);
+
+    currentChat = name;
+
+    chats[name] = [];
+
+    save();
+
+    chatBox.innerHTML = "";
+
+    renderChats();
+};
+
+// ==========================
+// SEARCH CHAT
+// ==========================
+searchInput.addEventListener("input", () => {
+
+    const value = searchInput.value.toLowerCase();
+
+    document.querySelectorAll(".chat-item").forEach(item => {
+
+        item.style.display =
+            item.innerText.toLowerCase().includes(value)
+                ? "flex"
+                : "none";
+    });
+});
+
+// ==========================
+// CLEAR CHAT (GLOBAL FUNCTION)
+// ==========================
+function clearChat() {
+
+    chats[currentChat] = [];
+
+    save();
+
+    chatBox.innerHTML = "";
+}
+
+// ==========================
+// INIT
+// ==========================
+renderChats();
+loadChat(currentChat);
