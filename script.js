@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("azure")) return "Microsoft Azure is a cloud computing service operated by Microsoft.";
     if (msg.includes("aws")) return "AWS is a comprehensive, evolving cloud computing platform.";
     if (msg.includes("kubernetes")) return "Kubernetes is an open-source container-orchestration system.";
     if (msg.includes("docker")) return "Docker is a set of platform as a service products.";
