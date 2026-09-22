@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("html5")) return "HTML5 is a markup language used for structuring and presenting content.";
     if (msg.includes("markdown")) return "Markdown is a lightweight markup language.";
     if (msg.includes("yaml")) return "YAML is a human-readable data-serialization language.";
     if (msg.includes("xml")) return "XML is a markup language that defines a set of rules for encoding documents.";
