@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("django")) return "Django is a high-level Python web framework.";
     if (msg.includes("node")) return "Node.js is an open-source, cross-platform, back-end JavaScript runtime.";
     if (msg.includes("vue")) return "Vue.js is an open-source model-view-front-end JavaScript framework.";
     if (msg.includes("angular")) return "Angular is a TypeScript-based free and open-source web application framework.";
