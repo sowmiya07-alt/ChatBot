@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("iot")) return "The Internet of things describes physical objects with sensors.";
     if (msg.includes("ar")) return "Augmented reality is an interactive experience of a real-world environment.";
     if (msg.includes("vr")) return "Virtual reality is a simulated experience that can be similar to or completely different from the real world.";
     if (msg.includes("ethereum")) return "Ethereum is a decentralized, open-source blockchain with smart contract functionality.";
