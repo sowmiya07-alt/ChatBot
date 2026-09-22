@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("react")) return "React is a free and open-source front-end JavaScript library.";
     if (msg.includes("gcp")) return "Google Cloud Platform is a suite of cloud computing services.";
     if (msg.includes("azure")) return "Microsoft Azure is a cloud computing service operated by Microsoft.";
     if (msg.includes("aws")) return "AWS is a comprehensive, evolving cloud computing platform.";
