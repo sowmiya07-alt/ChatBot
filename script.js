@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("api")) return "An API is a connection between computers or between computer programs.";
     if (msg.includes("database")) return "A database is an organized collection of data.";
     if (msg.includes("hacking")) return "Security hacking is the practice of exploiting computer vulnerabilities.";
     if (msg.includes("cybersecurity")) return "Computer security is the protection of computer systems and networks.";
