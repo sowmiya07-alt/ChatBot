@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("docker")) return "Docker is a set of platform as a service products.";
     if (msg.includes("github")) return "GitHub is a provider of Internet hosting for software development.";
     if (msg.includes("git")) return "Git is a free and open source distributed version control system.";
     if (msg.includes("mac")) return "macOS is the primary operating system for Apple's Mac computers.";
