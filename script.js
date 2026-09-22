@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("json")) return "JSON is an open standard file format and data interchange format.";
     if (msg.includes("graphql")) return "GraphQL is an open-source data query and manipulation language for APIs.";
     if (msg.includes("rest")) return "REST is a software architectural style.";
     if (msg.includes("api")) return "An API is a connection between computers or between computer programs.";
