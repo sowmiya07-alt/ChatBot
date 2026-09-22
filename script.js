@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("blockchain")) return "A blockchain is a growing list of records, called blocks.";
     if (msg.includes("data science")) return "Data science is an interdisciplinary field that uses scientific methods.";
     if (msg.includes("deep learning")) return "Deep learning is part of a broader family of machine learning methods.";
     if (msg.includes("machine learning")) return "Machine learning is a field of inquiry devoted to understanding and building methods that 'learn'.";
