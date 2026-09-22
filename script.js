@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("windows")) return "Windows is a group of several proprietary graphical operating system families.";
     if (msg.includes("linux")) return "Linux is a family of open-source Unix-like operating systems.";
     if (msg.includes("sql")) return "SQL is used to communicate with a database.";
     if (msg.includes("typescript")) return "TypeScript is JavaScript with syntax for types.";
