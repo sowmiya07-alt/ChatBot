@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("go")) return "Go is an open source programming language supported by Google.";
     if (msg.includes("swift")) return "Swift is a powerful and intuitive programming language for iOS.";
     if (msg.includes("php")) return "PHP is a popular general-purpose scripting language.";
     if (msg.includes("ruby")) return "Ruby is a dynamic, open source programming language.";
