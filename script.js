@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("ruby on rails")) return "Ruby on Rails is a server-side web application framework.";
     if (msg.includes("laravel")) return "Laravel is a free, open-source PHP web framework.";
     if (msg.includes("spring")) return "The Spring Framework is an application framework and inversion of control container.";
     if (msg.includes("flask")) return "Flask is a micro web framework written in Python.";
