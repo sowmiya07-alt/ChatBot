@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("vr")) return "Virtual reality is a simulated experience that can be similar to or completely different from the real world.";
     if (msg.includes("ethereum")) return "Ethereum is a decentralized, open-source blockchain with smart contract functionality.";
     if (msg.includes("bitcoin")) return "Bitcoin is a decentralized digital currency.";
     if (msg.includes("cryptocurrency")) return "A cryptocurrency is a digital currency designed to work as a medium of exchange.";
