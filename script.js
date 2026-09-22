@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("ruby")) return "Ruby is a dynamic, open source programming language.";
     if (msg.includes("c#")) return "C# is developed by Microsoft for .NET.";
     if (msg.includes("c++")) return "C++ is an extension of C with object-oriented features.";
     if (msg.includes("java")) return "Java is an object-oriented programming language.";
