@@ -1,4 +1,4 @@
-
+﻿
 // ==========================
 // SOUMYA AI - FINAL JS
 // ==========================
@@ -59,6 +59,7 @@ function getBotReply(msg) {
     if (msg.includes("ai")) return "AI means Artificial Intelligence 🤖";
     if (msg.includes("time")) return "I can't see real time yet.";
     if (msg.includes("joke")) return "Why did coder quit? Because he didn't get arrays 😂";
+    if (msg.includes("java")) return "Java is an object-oriented programming language.";
 
     const replies = [
         "Interesting 🤔",
